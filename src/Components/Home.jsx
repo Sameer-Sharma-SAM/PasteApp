@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import { addToPastes, updateToPastes } from "../redux/pasteSlice";
+import '../style/Home.css'
 
 const Home = () => {
   const [title, setTitle] = useState("");
@@ -11,16 +12,15 @@ const Home = () => {
   const dispatch = useDispatch();
   const allPastes = useSelector((state) => state.paste.pastes);
 
-useEffect(() => {
-  if (pasteId) {
-    const paste = allPastes.find((p) => p._id === pasteId);
-    if (paste) {
-      setTitle(paste.title);
-      setValue(paste.content);
+  useEffect(() => {
+    if (pasteId) {
+      const paste = allPastes.find((p) => p._id === pasteId);
+      if (paste) {
+        setTitle(paste.title);
+        setValue(paste.content);
+      }
     }
-  }
-}, [pasteId, allPastes]);
-
+  }, [pasteId, allPastes]);
 
   function createPaste() {
     const paste = {
@@ -29,7 +29,6 @@ useEffect(() => {
       _id: pasteId || Date.now().toString(36),
       createdAt: new Date().toISOString(),
     };
-
     if (pasteId) {
       dispatch(updateToPastes(paste));
     } else {
@@ -41,37 +40,50 @@ useEffect(() => {
   }
 
   return (
-    <div className="min-h-screen w-full bg-gray-950 py-6 px-4">
-      <div className="max-w-5xl mx-auto bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl p-8">
+    <div className="home-wrapper">
+      <div className="home-card">
 
-        <h1 className="text-3xl md:text-4xl font-bold text-white text-center mb-10 tracking-tight">
-          {pasteId ? "Update Paste" : "Create New Paste"}
-        </h1>
+        {/* BADGE */}
+        <div className="home-badge">
+          {pasteId ? "✏️ Edit Mode" : "✦ New Paste"}
+        </div>
 
-        <div className="flex flex-col md:flex-row gap-4 mb-6">
+        {/* TITLE ROW — heading + input + button side by side */}
+        <div className="home-title-row">
+          <h1 className="home-title">
+            {pasteId ? "Update Paste" : "Create New Paste"}
+          </h1>
           <input
             type="text"
-            placeholder="Enter Title Here"
+            placeholder="Enter a title..."
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="flex-1 p-4 rounded-xl bg-gray-800 text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-500 border border-gray-700"
+            className="home-title-input"
           />
-
-          <button
-            onClick={createPaste}
-            className="px-6 py-4 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-all duration-200 shadow-md"
-          >
-            {pasteId ? "Update Paste" : "Create My Paste"}
+          <button onClick={createPaste} className="home-btn">
+            {pasteId ? "Update" : "Save Paste"}
           </button>
         </div>
 
-        <textarea
-          rows={18}
-          placeholder="Enter Content Here"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          className="w-full min-h-[400px] p-5 rounded-xl bg-gray-800 text-gray-100 border border-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
-        ></textarea>
+        <p className="home-subtitle">
+          {pasteId ? "Make your changes and save below" : "Write anything — code, notes, or ideas"}
+        </p>
+
+        {/* EDITOR */}
+        <div className="home-editor-wrap">
+          <div className="editor-topbar">
+            <span className="dot red" />
+            <span className="dot yellow" />
+            <span className="dot green" />
+            <span className="editor-label">content</span>
+          </div>
+          <textarea
+            placeholder="// Start typing your content here..."
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            className="home-textarea"
+          />
+        </div>
 
       </div>
     </div>

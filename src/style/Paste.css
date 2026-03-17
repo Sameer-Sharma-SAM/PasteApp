@@ -1,0 +1,303 @@
+/* ── WRAPPER ── */
+.paste-wrapper {
+  min-height: calc(100vh - 64px);
+  width: 100%;
+  background: #e8e0d0;
+  background-image:
+    radial-gradient(ellipse 50% 40% at 80% 5%, rgba(138, 158, 133, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 10% 90%, rgba(193, 101, 74, 0.07) 0%, transparent 60%);
+  padding: 3rem 1.5rem;
+  overflow-x: hidden;
+}
+
+.paste-container {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ── PAGE HEADER ── */
+.paste-page-header {
+  margin-bottom: 2rem;
+  animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.paste-page-badge {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: rgba(42, 124, 111, 0.1);
+  border: 1px solid rgba(42, 124, 111, 0.22);
+  border-radius: 20px;
+  padding: 4px 14px;
+  margin-bottom: 0.7rem;
+}
+
+.paste-page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 900;
+  color: var(--text-dark);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 0.35rem;
+}
+
+.paste-page-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-soft);
+}
+
+/* ── SEARCH ── */
+.paste-search-wrap {
+  position: relative;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.4s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.paste-search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: var(--text-soft);
+  pointer-events: none;
+}
+
+.paste-search-input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  background: #ddd5c4;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-dark);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.paste-search-input::placeholder {
+  color: var(--text-soft);
+}
+
+.paste-search-input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(42, 124, 111, 0.1);
+}
+
+/* ── EMPTY STATE ── */
+.paste-empty {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--text-soft);
+  font-family: 'DM Sans', sans-serif;
+  animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.paste-empty-icon {
+  display: block;
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ── PASTE LIST ── */
+.paste-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── PASTE CARD ── */
+.paste-card {
+  background: #ede8df;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 2px 8px rgba(44, 36, 22, 0.05);
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.paste-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(44, 36, 22, 0.1);
+}
+
+/* CARD TOP */
+.paste-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.paste-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.paste-card-date {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  white-space: nowrap;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3px 10px;
+  flex-shrink: 0;
+}
+
+/* CONTENT PREVIEW */
+.paste-card-content {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* DIVIDER */
+.paste-card-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 1.1rem 0 1rem;
+}
+
+/* ── ACTION BUTTONS ── */
+.paste-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.paste-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.paste-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(44, 36, 22, 0.1);
+}
+
+.paste-btn:active {
+  transform: translateY(0);
+}
+
+/* Edit — teal outline */
+.paste-btn-edit {
+  color: var(--teal);
+  border-color: var(--teal);
+  background: transparent;
+}
+.paste-btn-edit:hover {
+  background: rgba(42, 124, 111, 0.08);
+}
+
+/* Delete — terracotta */
+.paste-btn-delete {
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+  background: transparent;
+}
+.paste-btn-delete:hover {
+  background: rgba(193, 101, 74, 0.08);
+}
+
+/* Share — sage green */
+.paste-btn-share {
+  color: var(--sage);
+  border-color: var(--sage);
+  background: transparent;
+}
+.paste-btn-share:hover {
+  background: rgba(138, 158, 133, 0.12);
+}
+
+/* Copy — text-mid */
+.paste-btn-copy {
+  color: var(--text-mid);
+  border-color: var(--border);
+  background: transparent;
+}
+.paste-btn-copy:hover {
+  background: rgba(44, 36, 22, 0.05);
+}
+
+/* View — filled teal */
+.paste-btn-view {
+  color: #fff;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.paste-btn-view:hover {
+  background: var(--teal-dark);
+  box-shadow: 0 4px 12px rgba(42, 124, 111, 0.3);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .paste-wrapper {
+    padding: 1.5rem 1rem;
+  }
+
+  .paste-card {
+    padding: 1.25rem 1.1rem;
+    border-radius: 12px;
+  }
+
+  .paste-card-top {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .paste-card-actions {
+    gap: 0.4rem;
+  }
+
+  .paste-btn {
+    font-size: 0.75rem;
+    padding: 0.38rem 0.75rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .paste-wrapper {
+    padding: 2rem 1.5rem;
+  }
+}
